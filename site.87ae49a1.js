@@ -35,6 +35,11 @@
   function abertura(depois) {
     const ab = $('#abertura');
     if (!ab || H.classList.contains('sem-ab')) { B.classList.add('pronto'); ab && ab.remove(); depois(); return; }
+    const lgx = $('.ab-logo', ab);
+    if (lgx && !lgx.firstElementChild && lgx.dataset.src) {
+      fetch(lgx.dataset.src).then(r => r.text()).then(t => { lgx.innerHTML = t; abertura(depois); }).catch(() => { B.classList.add('pronto'); ab.remove(); depois(); });
+      return;
+    }
     let feito = false;
     const fim = () => { if (feito) return; feito = true; B.classList.add('pronto'); ab.remove(); depois(); };
     const voa = () => {
