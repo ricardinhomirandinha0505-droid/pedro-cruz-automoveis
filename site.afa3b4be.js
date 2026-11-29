@@ -254,6 +254,12 @@
 
   /* ---------- página do carro: as miniaturas trocam a fotografia principal ---------- */
   function fichaGaleria() {
+    const pt = $('.f-partilhar');
+    if (pt) pt.addEventListener('click', async () => {
+      const url = location.href.split('#')[0];
+      try { if (navigator.share) { await navigator.share({ title: pt.dataset.titulo, url }); return; } await navigator.clipboard.writeText(url); pt.textContent = 'Link copiado'; setTimeout(() => { pt.textContent = 'Partilhar'; }, 2000); } catch (e) {}
+      evento('partilhar_carro');
+    });
     const img = $('.f-principal img'); if (!img) return;
     $$('.f-mini').forEach(b => b.addEventListener('click', () => { img.srcset = ''; img.src = b.dataset.src; $$('.f-mini').forEach(x => x.classList.toggle('ativo', x === b)); }));
   }
