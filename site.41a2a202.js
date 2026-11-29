@@ -130,7 +130,7 @@
         notas.forEach((n, k) => n.classList.toggle('on', p > .35 + k * .15)); $$('.tecnico .pn').forEach((m, k) => m.classList.toggle('on', p > .35 + k * .15));
       }
       if (zona) { const p = progresso(zona.closest('.onde'), .9, .2); zona.style.setProperty('--traco', String(1 - p)); }
-      if (ret) { const p = progresso(ret, 1, .35); notas.forEach((n, k) => n.classList.toggle('on', p > .55 + k * .1 || (tel() && progresso(n, .95, .7) > .5))); ret.style.setProperty('--corte', `${(92 - p * 60).toFixed(1)}%`); }
+      if (ret) { const p = progresso(ret, 1, .35); notas.forEach((n, k) => n.classList.toggle('on', p > .55 + k * .1 || (tel() && progresso(n, .95, .7) > .5))); ret.style.setProperty('--rz', (1.16 - p * .1).toFixed(3)); }
     };
     addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(passo); } }, { passive: true });
     passo();
