@@ -139,8 +139,8 @@
   /* ---------- stock: o carril anda com o scroll; arrastar e deslizar também funcionam ---------- */
   function stock() {
     const sec = $('.stock'), pin = $('.stock-pin'), car = $('.carril'), inn = $('.carril-in'), barra = $('.stock-prog');
-    $$('.carro-abre').forEach(b => b.addEventListener('click', (e) => { if (car && car.dataset.moveu === '1') { e.preventDefault(); return; } origem = 'stock-cartao'; abreCarro(b.closest('.carro').dataset.id); }));
-    $('.bt-todos') && $('.bt-todos').addEventListener('click', () => { origem = 'stock-todo'; abreTodos(); });
+    $$('.carro-abre').forEach(b => b.addEventListener('click', (e) => { if (car && car.dataset.moveu === '1') { e.preventDefault(); return; } evento('ver_carro', { carro: b.closest('.carro').dataset.id }); }));
+    $('.bt-todos') && $('.bt-todos').addEventListener('click', () => evento('ver_stock_todo'));
     const mais = $('.bt-mais');
     if (mais) { const txt = mais.textContent; const troca = (abrir) => { $('.grelha').classList.toggle('aberta', abrir); mais.setAttribute('aria-expanded', abrir ? 'true' : 'false'); mais.textContent = abrir ? 'Mostrar menos' : txt; if (!abrir) $('#stock').scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth' }); };
       mais.addEventListener('click', () => troca(mais.getAttribute('aria-expanded') !== 'true'));
@@ -236,6 +236,26 @@
     g.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) vai(k + (d < 0 ? 1 : -1)); }, { passive: true });
     $$('[data-cta]', j).forEach(a => a.addEventListener('click', () => { origem = a.dataset.cta; evento('lead_contacto', { cta: a.dataset.cta, carro: c.id }); }));
     $('[data-cta="janela-pedido"]', j).addEventListener('click', () => janelaForm('comprar', c));
+  }
+
+  /* ---------- página do stock: filtrar por marca e ordenar ---------- */
+  function stockPag() {
+    const g = $('.stock-todo .todos-grelha'); if (!g) return;
+    const cards = $$('.carro', g); let marca = '';
+    const desenha = () => {
+      const ord = $('#ordem').value;
+      const l = cards.filter(c => !marca || c.dataset.marca === marca).sort((a, b) => ord === 'pa' ? a.dataset.pn - b.dataset.pn : ord === 'pd' ? b.dataset.pn - a.dataset.pn : (b.dataset.ano || 0) - (a.dataset.ano || 0));
+      cards.forEach(c => { c.hidden = !l.includes(c); }); l.forEach(c => g.appendChild(c));
+      $('.todos-n').textContent = `${l.length} ${l.length === 1 ? 'carro' : 'carros'}`;
+    };
+    $$('.todos-filtros button').forEach(b => b.addEventListener('click', () => { marca = b.dataset.m; $$('.todos-filtros button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); desenha(); }));
+    $('#ordem').addEventListener('change', desenha);
+  }
+
+  /* ---------- página do carro: as miniaturas trocam a fotografia principal ---------- */
+  function fichaGaleria() {
+    const img = $('.f-principal img'); if (!img) return;
+    $$('.f-mini').forEach(b => b.addEventListener('click', () => { img.srcset = ''; img.src = b.dataset.src; $$('.f-mini').forEach(x => x.classList.toggle('ativo', x === b)); }));
   }
 
   function abreTodos() {
@@ -455,5 +475,5 @@
     capas(); stock(); revela(); cenas(); entregas(); reels(); fundos(); fixo();
     const q = new URLSearchParams(location.search).get('carro');
     if (q) { const c = PC.carros.find(x => x.slug === q || x.id === q); c && setTimeout(() => abreCarro(c.id), 300); }
-  } else { B.classList.add('pronto'); revela(); }
+  } else { B.classList.add("pronto"); revela(); stockPag(); fichaGaleria(); }
 })();
