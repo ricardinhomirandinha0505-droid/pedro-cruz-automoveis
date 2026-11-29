@@ -117,7 +117,7 @@
   };
   function cenas() {
     const mapa = null, rotas = mapa ? $$('.rota', mapa) : [], pontos = mapa ? $$('.ponto', mapa) : [];
-    const tec = $('.tecnico'), notas = $$('.nota'), zona = $('.zona'), ret = $('.ret-carros');
+    const tec = $('.tecnico'), notas = $$('.nota'), zona = $('.zona'), ret = $('.ret-foto');
     let pedido = false;
     const passo = () => {
       pedido = false; if (calmo()) return;
@@ -130,7 +130,7 @@
         notas.forEach((n, k) => n.classList.toggle('on', p > .35 + k * .15)); $$('.tecnico .pn').forEach((m, k) => m.classList.toggle('on', p > .35 + k * .15));
       }
       if (zona) { const p = progresso(zona.closest('.onde'), .9, .2); zona.style.setProperty('--traco', String(1 - p)); }
-      if (ret) { const p = progresso(ret, 1, .35); notas.forEach((n, k) => n.classList.toggle('on', p > .55 + k * .1 || (tel() && progresso(n, .95, .7) > .5))); ret.style.setProperty('--rx', `${((p - 1) * 360).toFixed(1)}px`); ret.style.setProperty('--rd', String(-p * 300)); }
+      if (ret) { const p = progresso(ret, 1, .35); notas.forEach((n, k) => n.classList.toggle('on', p > .55 + k * .1 || (tel() && progresso(n, .95, .7) > .5))); ret.style.setProperty('--corte', `${(92 - p * 60).toFixed(1)}%`); }
     };
     addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(passo); } }, { passive: true });
     passo();
@@ -152,7 +152,7 @@
     const passo = () => ($('.carro', inn).offsetWidth + 18) * (tel() ? 1 : 2);
     const mede = () => { max = Math.max(0, car.scrollWidth - car.clientWidth); estado(); };
     const estado = () => {
-      if (barra) { const q = max ? car.scrollLeft / max : 0; barra.style.setProperty('--p', q.toFixed(4)); barra.classList.toggle('chegou', q > .985); barra.classList.add('anda'); clearTimeout(barra._t); barra._t = setTimeout(() => barra.classList.remove('anda'), 220); }
+      if (barra) { const q = max ? car.scrollLeft / max : 0; barra.style.setProperty('--p', q.toFixed(4)); { const nb = barra.querySelector('.sp-n b'), tot = $$('.carril .carro').length; if (nb) nb.textContent = String(Math.min(tot, Math.round(q * (tot - 1)) + 1)).padStart(2, '0'); } barra.classList.toggle('chegou', q > .985); barra.classList.add('anda'); clearTimeout(barra._t); barra._t = setTimeout(() => barra.classList.remove('anda'), 220); }
       if (ant) ant.disabled = car.scrollLeft < 8; if (seg) seg.disabled = car.scrollLeft > max - 8;
     };
     car.addEventListener('scroll', estado, { passive: true });

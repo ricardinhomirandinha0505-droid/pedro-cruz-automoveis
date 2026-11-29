@@ -610,6 +610,29 @@ section{position:relative}
 .ficha .f-corpo{background:rgba(255,255,255,.62);backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);border:1px solid rgba(255,255,255,.7);border-radius:28px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.08)}
 @media (max-width:900px){.ficha .f-corpo{padding:16px;border-radius:22px}}
 
+/* 29/11: sem desenhos. Barra do stock em linha fina com contador; retoma com fotografia real */
+.stock-prog{display:flex;align-items:center;gap:22px;height:auto;margin-top:26px}
+.stock-prog .sp-pista{position:relative;left:auto;right:auto;bottom:auto;flex:1;height:2px;background:rgba(0,0,0,.12);overflow:hidden}
+.stock-prog .sp-pista i{position:absolute;inset:0;background:currentColor;transform-origin:0 50%;transform:scaleX(calc(.04 + var(--p) * .96));border-radius:2px;width:auto}
+.sp-n{font-weight:800;font-style:italic;font-stretch:115%;font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-n b{font-size:22px}.sp-n span{color:var(--ter)}
+.sp-todos{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sec);text-decoration:none;white-space:nowrap}
+.sp-todos:hover{color:var(--texto)}
+.ret-foto{position:relative;padding:0!important;overflow:hidden;aspect-ratio:16/10;border:0!important;background:#111!important;box-shadow:0 40px 90px rgba(0,0,0,.18)}
+.ret-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;transform:scale(1.18);transform-origin:50% 80%}
+.ret-foto .rf-cinza{filter:grayscale(1) brightness(.62) contrast(1.05);clip-path:inset(0 calc(100% - var(--corte,92%)) 0 0)}
+.rf-linha{position:absolute;top:0;bottom:0;left:var(--corte,92%);width:2px;background:#fff;box-shadow:0 0 24px rgba(255,255,255,.8);transform:translateX(-1px)}
+.rf-linha i{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rf-linha svg{width:24px;height:24px;fill:none;stroke:#0b0b0c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rf-et{position:absolute;bottom:22px;font-weight:800;font-style:italic;font-stretch:112%;font-size:clamp(15px,1.6vw,20px);color:#fff;padding:9px 16px;border-radius:999px;background:rgba(0,0,0,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rf-a{left:22px}.rf-b{right:22px;background:rgba(255,255,255,.88);color:#0b0b0c}
+.calmo .ret-foto{--corte:46%}
+@media (max-width:700px){.ret-foto{aspect-ratio:4/3}.rf-et{bottom:14px;font-size:13px}.rf-a{left:14px}.rf-b{right:14px}.stock-prog{gap:14px}.sp-todos{display:none}}
+
+.stock-prog .sp-pista{background:rgba(0,0,0,.1)!important}
+.ret-foto img{object-position:50% 88%;transform:scale(1.22);transform-origin:50% 92%}
+@media (max-width:700px){.ret-foto img{transform:scale(1.4);transform-origin:50% 96%}}
+
 /* variante clara: vidro ao jeito da Apple (pedido do Soares, 27/11) */
 [data-tema="claro"]{
   --fundo:#f5f5f7; --fundo2:#ffffff; --fundo3:#ececf0; --texto:#1d1d1f; --sec:#3d3d42; --ter:#6e6e73;
